@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Savanna Tours | Safaris, Lodges &amp; Leisure Tours</title>
+  <meta
+    name="description"
+    content="Guided Zimbabwe safaris, riverside luxury lodges, mountain retreats, wildlife field recordings, and direct WhatsApp trip planning with licensed guide Exeviour Zezayi."
+  />
+  <meta name="theme-color" content="#1B4332" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Savanna Tours" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
+  <link rel="icon" type="image/jpeg" href="assets/favicon.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sticky Header -->
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="#top" class="logo" aria-label="Savanna Tours home">
+        <img src="assets/favicon.jpg" alt="" class="logo-mark" />
+        <span>Savanna <strong>Tours</strong></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="#destinations">Destinations</a>
+        <a href="#media">Sights &amp; Sounds</a>
+        <a href="#about">Your Guide</a>
+        <a href="#contact" class="nav-cta">Plan a Tour</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="install-btn"
+          id="installAppBtn"
+          aria-label="Install Savanna Tours app"
+        >
+          <span aria-hidden="true">⬇</span>
+          <span>Install</span>
+        </button>
+
+        <button
+          type="button"
+          class="icon-pill-btn"
+          id="savedNavBtn"
+          aria-label="View saved destinations"
+        >
+          <span aria-hidden="true">♡</span>
+          <span id="savedCountLabel">Saved</span>
+        </button>
+
+        <button
+          type="button"
+          class="icon-only-btn"
+          id="themeToggleBtn"
+          aria-label="Toggle dark camp theme"
+          title="Switch light / dark theme"
+        >
+          <span id="themeToggleIcon" aria-hidden="true">🌙</span>
+        </button>
+
+        <button
+          type="button"
+          class="icon-only-btn mobile-menu-btn"
+          id="mobileMenuBtn"
+          aria-label="Open menu"
+          aria-expanded="false"
+        >
+          <span aria-hidden="true">☰</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer" hidden>
+      <a href="#destinations" class="mobile-link">Destinations</a>
+      <a href="#media" class="mobile-link">Sights &amp; Sounds</a>
+      <a href="#about" class="mobile-link">Your Guide</a>
+      <a href="#contact" class="mobile-link mobile-cta">Plan a Tour via WhatsApp</a>
+      <button type="button" class="mobile-link mobile-install-btn" id="mobileInstallBtn">
+        ⬇ Install Savanna Tours App
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <img
+        src="assets/hero-hwange.jpg"
+        alt="African elephants beside a golden hour waterhole in Hwange National Park"
+        class="hero-bg"
+      />
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="container hero-content">
+        <span class="hero-badge">✦ Licensed Tour Guide &amp; Field Explorer</span>
+        <h1>Discover Game Parks, Lodges &amp; Hidden Gems</h1>
+        <p class="hero-subtitle">
+          Browse real photography, video tours, and raw wildlife recordings from journeys on the
+          ground—and plan your next unforgettable Zimbabwe trip.
+        </p>
+        <div class="hero-actions">
+          <a href="#destinations" class="btn btn-gold">Explore Places</a>
+          <a href="#contact" class="btn btn-outline-light">
+            <span aria-hidden="true">💬</span> Plan a Tour
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Destinations -->
+    <section id="destinations" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Explore Zimbabwe</h2>
+          <p>Browse Zimbabwe's game parks, safari lodges, resorts, hotels, museums &amp; heritage sites, and leisure areas.</p>
+        </div>
+
+        <div class="search-wrap">
+          <input
+            type="search"
+            id="directorySearchInput"
+            class="directory-search"
+            placeholder="Search parks, lodges, resorts, hotels, museums, cities…"
+            aria-label="Search Zimbabwe destinations"
+          />
+          <p class="search-count" id="directoryCountLabel">Showing 57 Zimbabwe destinations</p>
+        </div>
+
+        <div class="filters" role="tablist" aria-label="Destination categories">
+          <button type="button" class="filter-btn active" data-category="all" role="tab" aria-selected="true">
+            All Places
+          </button>
+          <button type="button" class="filter-btn" data-category="park" role="tab" aria-selected="false">
+            Game Parks
+          </button>
+          <button type="button" class="filter-btn" data-category="lodge" role="tab" aria-selected="false">
+            Lodges
+          </button>
+          <button type="button" class="filter-btn" data-category="resort" role="tab" aria-selected="false">
+            Resorts
+          </button>
+          <button type="button" class="filter-btn" data-category="hotel" role="tab" aria-selected="false">
+            Hotels
+          </button>
+          <button type="button" class="filter-btn" data-category="museum" role="tab" aria-selected="false">
+            Museums
+          </button>
+          <button type="button" class="filter-btn" data-category="leisure" role="tab" aria-selected="false">
+            Leisure Areas
+          </button>
+          <button type="button" class="filter-btn" data-category="saved" role="tab" aria-selected="false" id="savedFilterTab">
+            Saved
+          </button>
+        </div>
+
+        <div class="shortlist-banner" id="shortlistBanner" hidden>
+          <div>
+            <strong id="shortlistTitle">0 saved for your trip</strong>
+            <p>Send your entire shortlist straight to WhatsApp.</p>
+          </div>
+          <button type="button" class="btn btn-primary" id="inquireShortlistBtn">
+            Inquire Shortlist
+          </button>
+        </div>
+
+        <div class="cards-grid" id="destinationsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Sights & Sounds Hub -->
+    <section id="media" class="section media-hub">
+      <div class="container">
+        <div class="section-header">
+          <h2>Sights &amp; Sounds</h2>
+          <p>
+            Experience the atmosphere before you arrive—preview field highlights and listen to live
+            ambient recordings synthesized right in your browser.
+          </p>
+        </div>
+
+        <div class="media-layout">
+          <article class="video-feature-card" id="featuredVideoCard">
+            <div class="video-feature-media">
+              <img
+                src="assets/lodge-zambezi.jpg"
+                alt="Luxury riverside eco safari lodge along the Zambezi River at sunset"
+              />
+              <div class="video-scrim" aria-hidden="true"></div>
+              <span class="video-badge">04:18 • 4K Highlight</span>
+              <button type="button" class="play-circle-btn" id="openFeaturedVideoBtn" aria-label="Open featured video tour">
+                ▶
+              </button>
+              <div class="video-overlay-caption">
+                <h3>Featured Field Tour</h3>
+                <p>Hwange, Zambezi River &amp; Eastern Highlands highlights</p>
+              </div>
+            </div>
+            <div class="video-feature-footer">
+              <span>4 chapters ready to preview</span>
+              <button type="button" class="text-link-btn" id="watchTourTextBtn">Watch Tour Highlight →</button>
+            </div>
+          </article>
+
+          <div class="soundscapes-panel">
+            <div class="panel-heading">
+              <h3>Field Soundscapes</h3>
+              <p>Live ambient preview audio plays directly on your device.</p>
+            </div>
+            <div class="sound-list" id="soundscapesList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Guide -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-header left">
+          <h2>Your Guide</h2>
+        </div>
+
+        <div class="guide-card">
+          <div class="guide-media">
+            <img
+              src="assets/guide-exeviour.jpg"
+              alt="Portrait of licensed safari guide Exeviour Zezayi"
+            />
+            <div class="guide-role-badge">✓ ZTA Licensed Professional Guide</div>
+          </div>
+          <div class="guide-body">
+            <h3>Meet Your Guide: Exeviour Zezayi</h3>
+            <p>
+              Hello! I am a passionate, experienced tour guide with 9+ years leading travelers
+              through Zimbabwe's national parks, secluded riverside resorts, and mountain
+              sanctuaries. I built this guide to share authentic photography, videos, and raw
+              wildlife recordings from the places I love.
+            </p>
+            <p>
+              Whether you are a solo traveler, family, or private group looking for custom
+              itineraries, lodge recommendations, or a trusted local guide, I am here to make your
+              trip safe, smooth, and deeply memorable.
+            </p>
+
+            <div class="pill-group">
+              <span class="meta-pill">🪪 Licensed ZTA #4821</span>
+              <span class="meta-pill">⛰ 9+ Years Experience</span>
+              <span class="meta-pill">🌐 English, Shona, Ndebele</span>
+            </div>
+
+            <div class="specialties-box">
+              <h4>Guiding Specialties</h4>
+              <ul>
+                <li>Big Five &amp; Walking Safaris</li>
+                <li>Family &amp; Custom Itineraries</li>
+                <li>Wildlife Photography Timing</li>
+                <li>Birding &amp; Ecological Storytelling</li>
+                <li>Lodge &amp; Resort Curation</li>
+              </ul>
+            </div>
+
+            <a href="#contact" class="btn btn-whatsapp guide-cta">
+              Plan a Tour with Exeviour
+            </a>
+          </div>
+        </div>
+
+        <div class="social-strip">
+          <h4>Follow Along</h4>
+          <div class="social-links">
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-chip">Instagram ↗</a>
+            <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="social-chip">YouTube ↗</a>
+            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-chip">Facebook ↗</a>
+            <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="social-chip">TikTok ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact / WhatsApp Booking Form -->
+    <section id="contact" class="section inquiry-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Plan Your Trip</h2>
+          <p>Share your travel ideas below and open your inquiry straight in WhatsApp.</p>
+        </div>
+
+        <form class="contact-form" id="inquiryForm" novalidate>
+          <div class="attached-places-wrap" id="attachedPlacesWrap" hidden>
+            <label>Selected Destinations</label>
+            <div class="attached-chips" id="attachedPlacesChips"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="inquiryName">Your Name</label>
+            <input type="text" id="inquiryName" placeholder="e.g., Sarah M." required />
+            <span class="field-error" id="nameError" hidden>
+              Please enter your name so Exeviour knows how to greet you.
+            </span>
+          </div>
+
+          <div class="form-group">
+            <label for="inquiryInterest">What are you interested in?</label>
+            <select id="inquiryInterest">
+              <option value="Game Park Safari">Game Park Safari</option>
+              <option value="Lodge / Resort Recommendation">Lodge / Resort Recommendation</option>
+              <option value="Hotel Booking &amp; Transfers">Hotel Booking &amp; Transfers</option>
+              <option value="Museum &amp; Cultural Tour">Museum &amp; Cultural Tour</option>
+              <option value="Leisure &amp; Day Tour">Leisure &amp; Day Tour</option>
+              <option value="Full Custom Itinerary">Full Custom Itinerary</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="inquiryDates">Estimated Dates &amp; Group Size</label>
+            <input type="text" id="inquiryDates" placeholder="e.g., August, 2 adults" />
+          </div>
+
+          <div class="form-group">
+            <label for="inquiryMessage">Message / Questions</label>
+            <textarea
+              id="inquiryMessage"
+              rows="4"
+              placeholder="Tell me what you'd like to see or ask about…"
+            ></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-whatsapp btn-full">
+              Send Inquiry via WhatsApp
+            </button>
+            <button type="button" class="btn btn-secondary btn-full" id="copyInquiryBtn">
+              Copy Inquiry Message
+            </button>
+          </div>
+
+          <p class="whatsapp-note">
+            Pre-fills your message directly in WhatsApp to <strong>+263 776 576 655</strong>.
+          </p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2027 Savanna Tours. All rights reserved.</p>
+      <p class="footer-sub">WhatsApp Direct: <a href="https://wa.me/263776576655" target="_blank" rel="noopener noreferrer">+263 776 576 655</a></p>
+    </div>
+  </footer>
+
+  <!-- Persistent Mini Now-Playing Bar -->
+  <div class="mini-player" id="miniPlayer" hidden>
+    <div class="mini-player-inner">
+      <div class="mini-eq" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="mini-info">
+        <strong id="miniTitle">Morning Chorus</strong>
+        <small id="miniMeta">Hwange National Park • 00:00 / 01:45</small>
+      </div>
+      <button type="button" class="mini-btn" id="miniToggleBtn" aria-label="Pause audio">❚❚</button>
+      <button type="button" class="mini-btn" id="miniStopBtn" aria-label="Stop audio">✕</button>
+    </div>
+    <div class="mini-progress-track">
+      <div class="mini-progress-fill" id="miniProgressFill"></div>
+    </div>
+  </div>
+
+  <!-- Floating WhatsApp Button -->
+  <a
+    href="https://wa.me/263776576655?text=Hello!%20I%20saw%20Savanna%20Tours%20and%20would%20like%20to%20inquire%20about%20a%20safari%20or%20lodge%20trip."
+    target="_blank"
+    rel="noopener noreferrer"
+    class="whatsapp-float"
+    aria-label="Chat on WhatsApp"
+  >
+    <span aria-hidden="true">💬</span>
+    <span>WhatsApp</span>
+  </a>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Destination Detail Modal -->
+  <div class="modal-backdrop" id="detailModal" hidden role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="modal-sheet">
+      <button type="button" class="modal-close" id="closeDetailBtn" aria-label="Close details">✕</button>
+      <div class="detail-hero">
+        <img id="detailImg" src="assets/hero-hwange.jpg" alt="" />
+        <div class="detail-hero-scrim" aria-hidden="true"></div>
+        <div class="detail-hero-text">
+          <span class="detail-badge" id="detailBadge">Game Park</span>
+          <h2 id="detailTitle"></h2>
+          <p id="detailLocation"></p>
+        </div>
+      </div>
+      <div class="detail-content">
+        <div class="quick-meta-grid" id="detailMetaGrid"></div>
+        <h3>About This Experience</h3>
+        <p id="detailStory"></p>
+        <h3>Trip Highlights</h3>
+        <div class="pill-group" id="detailHighlights"></div>
+        <h3>Typical Day Rhythm</h3>
+        <div class="rhythm-card" id="detailRhythm"></div>
+        <div class="detail-actions">
+          <button type="button" class="btn btn-secondary" id="detailBookmarkBtn">♡ Save Place</button>
+          <button type="button" class="btn btn-whatsapp" id="detailInquireBtn">Inquire About This Place</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Video Tour Preview Modal -->
+  <div class="modal-backdrop" id="videoModal" hidden role="dialog" aria-modal="true" aria-labelledby="videoModalTitle">
+    <div class="modal-sheet video-modal-sheet">
+      <button type="button" class="modal-close" id="closeVideoBtn" aria-label="Close video tour">✕</button>
+      <div class="video-preview-stage" id="videoPreviewStage">
+        <img id="videoModalImg" src="assets/hero-hwange.jpg" alt="" />
+        <div class="video-scrim" aria-hidden="true"></div>
+        <button type="button" class="play-circle-btn" id="videoPreviewToggle" aria-label="Toggle video preview">▶</button>
+        <span class="video-preview-time" id="videoPreviewTime">Preview • 04:18</span>
+      </div>
+      <div class="detail-content">
+        <h2 id="videoModalTitle">Featured Field Tour</h2>
+        <p class="muted">Tap any chapter below to jump to a highlight, or open YouTube for full tour videos.</p>
+        <div class="chapter-list" id="videoChaptersList"></div>
+        <div class="detail-actions">
+          <a id="videoYouTubeLink" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+            Open on YouTube ↗
+          </a>
+          <button type="button" class="btn btn-primary" id="videoInquireBtn">Plan This Trip</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Install App Guide Modal (fallback for iOS Safari / browsers without prompt) -->
+  <div class="modal-backdrop" id="installModal" hidden role="dialog" aria-modal="true" aria-labelledby="installModalTitle">
+    <div class="modal-sheet install-modal-sheet">
+      <button type="button" class="modal-close" id="closeInstallBtn" aria-label="Close install guide">✕</button>
+      <div class="detail-content">
+        <div class="install-modal-header">
+          <img src="assets/icon-192.png" alt="Savanna Tours icon" class="install-app-icon" />
+          <div>
+            <h2 id="installModalTitle">Install Savanna Tours</h2>
+            <p class="muted">Add the app to your home screen for one-tap offline access.</p>
+          </div>
+        </div>
+        <div class="install-steps">
+          <div class="install-step-card">
+            <strong>Android (Chrome / Edge)</strong>
+            <ol>
+              <li>Tap the <strong>⋮ menu</strong> in the top-right corner of your browser.</li>
+              <li>Choose <strong>Install app</strong> or <strong>Add to Home screen</strong>.</li>
+            </ol>
+          </div>
+          <div class="install-step-card">
+            <strong>iPhone / iPad (Safari)</strong>
+            <ol>
+              <li>Tap the <strong>Share</strong> button at the bottom of Safari.</li>
+              <li>Scroll down and tap <strong>Add to Home Screen</strong>.</li>
+            </ol>
+          </div>
+        </div>
+        <button type="button" class="btn btn-primary btn-full" id="installDoneBtn">Got It</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="directory.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
