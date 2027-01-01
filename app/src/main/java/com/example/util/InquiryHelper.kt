@@ -47,7 +47,7 @@ object InquiryHelper {
     fun buildQuickChatUrl(
         phone: String = SafariCatalog.DEFAULT_WHATSAPP_PHONE,
     ): String = buildWhatsAppUrl(
-        message = "Hello! I saw Savanna Tours and would like to inquire about a safari or lodge trip.",
+        message = "Hello! I saw Emerald-Zw-Tours and would like to inquire about a safari or lodge trip.",
         phone = phone,
     )
 

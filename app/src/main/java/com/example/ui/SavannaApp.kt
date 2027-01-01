@@ -137,7 +137,7 @@ fun SavannaApp(
             message = draft.message,
             selectedPlaces = draft.attachedPlaces,
         )
-        InquiryHelper.copyToClipboard(context, "Savanna Tours Inquiry", plainText)
+        InquiryHelper.copyToClipboard(context, "Emerald-Zw-Tours Inquiry", plainText)
         val url = InquiryHelper.buildWhatsAppUrl(plainText)
         val opened = InquiryHelper.openExternalUrl(context, url)
         if (!opened) {
@@ -363,7 +363,7 @@ fun SavannaApp(
                                             message = draft.message,
                                             selectedPlaces = draft.attachedPlaces,
                                         )
-                                        InquiryHelper.copyToClipboard(context, "Savanna Tours Inquiry", plain)
+                                        InquiryHelper.copyToClipboard(context, "Emerald-Zw-Tours Inquiry", plain)
                                         showMessage(context.getString(R.string.inquiry_copied))
                                     },
                                     bottomContentPadding = screenPadding,

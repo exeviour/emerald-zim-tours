@@ -837,7 +837,7 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("appinstalled", () => {
     deferredInstallPrompt = null;
     setInstallButtonsHidden(true);
-    showToast("Savanna Tours installed!");
+    showToast("Emerald-Zw-Tours installed!");
   });
 
   async function handleInstallClick() {
@@ -849,7 +849,7 @@ document.addEventListener("DOMContentLoaded", () => {
       deferredInstallPrompt = null;
       if (choice && choice.outcome === "accepted") {
         setInstallButtonsHidden(true);
-        showToast("Installing Savanna Tours…");
+        showToast("Installing Emerald-Zw-Tours…");
       }
     } else {
       openInstallModal();

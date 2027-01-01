@@ -139,7 +139,6 @@ fun BrandHeaderRow(
                     )
                 ) {
                     append(stringResource(R.string.brand_primary))
-                    append(" ")
                 }
                 withStyle(
                     SpanStyle(

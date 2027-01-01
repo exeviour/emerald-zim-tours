@@ -22,6 +22,6 @@ dependencyResolutionManagement {
   }
 }
 
-rootProject.name = "Savanna Tours"
+rootProject.name = "Emerald-Zw-Tours"
 
 include(":app")

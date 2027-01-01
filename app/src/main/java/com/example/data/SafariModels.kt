@@ -174,7 +174,7 @@ object SafariCatalog {
 
     val guideProfile = GuideProfile(
         name = "Exeviour Zezayi",
-        brandPrimary = "Savanna",
+        brandPrimary = "Emerald-Zw-",
         brandSecondary = "Tours",
         role = "ZTA Licensed Professional Guide",
         yearsExperience = 9,
@@ -192,10 +192,10 @@ object SafariCatalog {
             "Lodge & Resort Curation",
         ),
         socialLinks = listOf(
-            SocialLink("Instagram", "@savannatours.zw", "https://instagram.com"),
-            SocialLink("YouTube", "Savanna Field Notes", "https://youtube.com"),
-            SocialLink("Facebook", "Savanna Tours", "https://facebook.com"),
-            SocialLink("TikTok", "@savannatours", "https://tiktok.com"),
+            SocialLink("Instagram", "@emeraldzwtours", "https://instagram.com"),
+            SocialLink("YouTube", "Emerald-Zw-Tours", "https://youtube.com"),
+            SocialLink("Facebook", "Emerald-Zw-Tours", "https://facebook.com"),
+            SocialLink("TikTok", "@emeraldzwtours", "https://tiktok.com"),
         ),
     )
 }

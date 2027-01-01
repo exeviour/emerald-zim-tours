@@ -1,6 +1,6 @@
 <resources>
-    <string name="app_name">Savanna Tours</string>
-    <string name="brand_primary">Savanna</string>
+    <string name="app_name">Emerald-Zw-Tours</string>
+    <string name="brand_primary">Emerald-Zw-</string>
     <string name="brand_secondary">Tours</string>
     <string name="hero_badge">Licensed Tour Guide &amp; Field Explorer</string>
     <string name="hero_title">Discover Game Parks, Lodges &amp; Hidden Gems</string>
@@ -57,7 +57,7 @@
     <string name="whatsapp_fallback_message">Opening WhatsApp link… If unavailable, your inquiry was copied.</string>
     <string name="inquiry_copied">Inquiry copied to clipboard.</string>
     <string name="whatsapp_note">Pre-fills your message directly in WhatsApp to +263 776 576 655.</string>
-    <string name="footer_copyright">© 2027 Savanna Tours. All rights reserved.</string>
+    <string name="footer_copyright">© 2027 Emerald-Zw-Tours. All rights reserved.</string>
 
     <string name="cd_back">Navigate back</string>
     <string name="cd_bookmark_add">Save destination to shortlist</string>

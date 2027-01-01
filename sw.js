@@ -1,4 +1,4 @@
-const CACHE_NAME = "savanna-tours-pwa-v3";
+const CACHE_NAME = "emerald-zw-tours-pwa-v4";
 const PRECACHE_ASSETS = [
   "/",
   "/index.html",
