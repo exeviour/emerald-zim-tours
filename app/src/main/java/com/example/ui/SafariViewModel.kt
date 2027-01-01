@@ -31,6 +31,7 @@ data class InquiryDraft(
 data class SafariUiState(
     val currentTab: AppTab = AppTab.EXPLORE,
     val selectedCategory: DestinationCategory = DestinationCategory.ALL,
+    val searchQuery: String = "",
     val bookmarkedIds: Set<String> = emptySet(),
     val selectedDestination: Destination? = null,
     val videoTourDestination: Destination? = null,
@@ -39,10 +40,21 @@ data class SafariUiState(
 ) {
     val destinations: List<Destination> = SafariCatalog.destinations
     val filteredDestinations: List<Destination>
-        get() = when (selectedCategory) {
-            DestinationCategory.ALL -> destinations
-            DestinationCategory.SAVED -> destinations.filter { it.id in bookmarkedIds }
-            else -> destinations.filter { it.category == selectedCategory }
+        get() {
+            val query = searchQuery.trim().lowercase()
+            return destinations.filter { dest ->
+                val matchesCategory = when (selectedCategory) {
+                    DestinationCategory.ALL -> true
+                    DestinationCategory.SAVED -> dest.id in bookmarkedIds
+                    else -> dest.category == selectedCategory
+                }
+                val matchesQuery = query.isEmpty() ||
+                    dest.title.lowercase().contains(query) ||
+                    dest.location.lowercase().contains(query) ||
+                    dest.shortDescription.lowercase().contains(query) ||
+                    dest.category.label.lowercase().contains(query)
+                matchesCategory && matchesQuery
+            }
         }
 
     val savedDestinationNames: List<String>
@@ -63,6 +75,10 @@ class SafariViewModel : ViewModel() {
 
     fun selectCategory(category: DestinationCategory) {
         _uiState.update { it.copy(selectedCategory = category) }
+    }
+
+    fun updateSearchQuery(query: String) {
+        _uiState.update { it.copy(searchQuery = query) }
     }
 
     fun toggleBookmark(destinationId: String): Boolean {

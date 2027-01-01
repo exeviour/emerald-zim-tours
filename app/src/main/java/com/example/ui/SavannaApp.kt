@@ -310,6 +310,7 @@ fun SavannaApp(
                                     uiState = uiState,
                                     audioState = audioState,
                                     onSelectCategory = viewModel::selectCategory,
+                                    onSearchQueryChange = viewModel::updateSearchQuery,
                                     onOpenDestination = viewModel::openDestination,
                                     onToggleBookmark = { id ->
                                         val added = viewModel.toggleBookmark(id)

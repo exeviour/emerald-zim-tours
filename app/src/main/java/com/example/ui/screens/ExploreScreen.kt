@@ -22,15 +22,20 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.outlined.BookmarkBorder
 import androidx.compose.material.icons.rounded.Explore
+import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -64,6 +69,7 @@ fun ExploreScreen(
     uiState: SafariUiState,
     audioState: AudioPlayerState,
     onSelectCategory: (DestinationCategory) -> Unit,
+    onSearchQueryChange: (String) -> Unit,
     onOpenDestination: (Destination) -> Unit,
     onToggleBookmark: (String) -> Unit,
     onToggleAudio: (Destination) -> Unit,
@@ -134,6 +140,63 @@ fun ExploreScreen(
                 }
             }
 
+            // Search Bar & Live Count
+            item(key = "search_bar") {
+                Column(
+                    modifier = Modifier
+                        .widthIn(max = 960.dp)
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp, vertical = 4.dp),
+                ) {
+                    OutlinedTextField(
+                        value = uiState.searchQuery,
+                        onValueChange = onSearchQueryChange,
+                        placeholder = {
+                            Text("Search parks, lodges, hotels, museums, cities…")
+                        },
+                        leadingIcon = {
+                            Icon(
+                                imageVector = Icons.Rounded.Search,
+                                contentDescription = "Search destinations",
+                            )
+                        },
+                        trailingIcon = if (uiState.searchQuery.isNotEmpty()) {
+                            {
+                                IconButton(
+                                    onClick = { onSearchQueryChange("") },
+                                    modifier = Modifier.testTag("explore_clear_search_btn"),
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Filled.Close,
+                                        contentDescription = "Clear search",
+                                    )
+                                }
+                            }
+                        } else {
+                            null
+                        },
+                        singleLine = true,
+                        shape = RoundedCornerShape(16.dp),
+                        colors = OutlinedTextFieldDefaults.colors(
+                            focusedContainerColor = MaterialTheme.colorScheme.surface,
+                            unfocusedContainerColor = MaterialTheme.colorScheme.surface,
+                            focusedBorderColor = MaterialTheme.colorScheme.primary,
+                            unfocusedBorderColor = MaterialTheme.colorScheme.outline,
+                        ),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .testTag("explore_search_input"),
+                    )
+                    Spacer(modifier = Modifier.height(6.dp))
+                    Text(
+                        text = "Showing ${uiState.filteredDestinations.size} of ${uiState.destinations.size} Zimbabwe destinations",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(horizontal = 4.dp),
+                    )
+                }
+            }
+
             // Filter Chips Row
             item(key = "filters") {
                 Row(
@@ -146,8 +209,13 @@ fun ExploreScreen(
                 ) {
                     DestinationCategory.entries.forEach { category ->
                         val selected = uiState.selectedCategory == category
-                        val labelText = if (category == DestinationCategory.SAVED && uiState.bookmarkedIds.isNotEmpty()) {
-                            "${category.label} (${uiState.bookmarkedIds.size})"
+                        val countForChip = when (category) {
+                            DestinationCategory.ALL -> uiState.destinations.size
+                            DestinationCategory.SAVED -> uiState.bookmarkedIds.size
+                            else -> uiState.destinations.count { it.category == category }
+                        }
+                        val labelText = if (countForChip > 0) {
+                            "${category.label} ($countForChip)"
                         } else {
                             category.label
                         }

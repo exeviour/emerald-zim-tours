@@ -6,8 +6,11 @@ import com.example.R
 enum class DestinationCategory(val label: String, val badgeLabel: String) {
     ALL("All Places", "All"),
     PARK("Game Parks", "Game Park"),
-    LODGE("Lodges & Resorts", "Lodge & Resort"),
-    LEISURE("Leisure Sites", "Leisure Site"),
+    LODGE("Lodges", "Safari Lodge"),
+    RESORT("Resorts", "Resort"),
+    HOTEL("Hotels", "Hotel"),
+    MUSEUM("Museums", "Museum & Heritage"),
+    LEISURE("Leisure Areas", "Leisure Area"),
     SAVED("Saved", "Saved"),
 }
 
@@ -85,6 +88,8 @@ object SafariCatalog {
     val interestOptions = listOf(
         "Game Park Safari",
         "Lodge / Resort Recommendation",
+        "Hotel Booking & Transfers",
+        "Museum & Cultural Tour",
         "Leisure & Day Tour",
         "Full Custom Itinerary",
     )
@@ -133,100 +138,12 @@ object SafariCatalog {
             durationSeconds = 135,
             durationLabel = "02:15",
             soundscapeType = SoundscapeType.GUIDE_TIPS,
-            locationLabel = "Field Briefing • Samuel Moyo",
+            locationLabel = "Field Briefing • Exeviour Zezayi",
             transcriptTip = "Pack breathable olive or khaki layers for crisp 06:00 game drives, a windproof fleece, wide-brim hat, polarizing sunglasses, and a soft duffel bag under 15 kg for light charter flights.",
         ),
     )
 
-    val destinations = listOf(
-        Destination(
-            id = "dest_hwange",
-            title = "Big Five & Savanna Safari",
-            location = "Hwange National Park",
-            category = DestinationCategory.PARK,
-            bestSeason = "May – October",
-            idealDuration = "3 – 5 Days",
-            groupStyle = "Private or Small Group",
-            shortDescription = "Early morning game drives, elephant herds gathering at the waterhole, and unforgettable amber sunset views.",
-            fullStory = "Hwange is Zimbabwe's largest wildlife reserve and home to one of Africa's greatest concentrations of elephants. During the crisp dry months, wildlife converges around natural and pumped pans—offering rare, unhurried sightings of lion, painted dog, buffalo, giraffe, and sweeping birdlife right beneath towering acacia canopies.",
-            highlights = listOf(
-                "Sunrise open-4×4 game drives",
-                "Elephant herds at waterholes",
-                "Painted dog tracking zones",
-                "Sunset sundowners in the bush",
-            ),
-            sampleRhythm = listOf(
-                "05:45" to "Coffee by the campfire & early departure",
-                "06:15" to "Predator & waterhole drive across open plains",
-                "12:30" to "Shaded brunch & mid-day rest overlooking the pan",
-                "15:45" to "Afternoon game drive ending with golden-hour drinks",
-            ),
-            imageRes = R.drawable.img_safari_hero_1798821394249,
-            videoTitle = "Hwange Waterhole Dawn Tour",
-            videoDuration = "04:18",
-            audioRecording = audioRecordings[0],
-            interestPreset = "Game Park Safari",
-            youtubeUrl = "https://www.youtube.com/results?search_query=Hwange+National+Park+safari+tour",
-        ),
-        Destination(
-            id = "dest_zambezi_lodge",
-            title = "Riverside Luxury Safari Lodge",
-            location = "Victoria Falls / Zambezi River",
-            category = DestinationCategory.LODGE,
-            bestSeason = "Year-Round",
-            idealDuration = "2 – 4 Nights",
-            groupStyle = "Couples & Families",
-            shortDescription = "Peaceful timber chalets overlooking the river, lantern-lit open-air dining, and effortless sunset boat cruises.",
-            fullStory = "Tucked along a tranquil bend upstream of Victoria Falls, this eco-conscious timber lodge pairs refined comfort with wild riverfront stillness. Fall asleep to soft currents and distant hippos, wake to fish eagles calling over the mist, and step straight onto guided walking trails or uncrowded sunset cruises.",
-            highlights = listOf(
-                "Private riverfront timber decks",
-                "Lantern-lit open-air dining",
-                "Sunset Zambezi boat cruises",
-                "Easy access to Victoria Falls",
-            ),
-            sampleRhythm = listOf(
-                "07:00" to "Fresh breakfast served beside the flowing river",
-                "09:00" to "Guided rainforest walk or village craft visit",
-                "16:00" to "Private sundowner cruise with hippos & elephants",
-                "19:30" to "Boma fire dinner under southern stars",
-            ),
-            imageRes = R.drawable.img_safari_lodge_1798821395167,
-            videoTitle = "Zambezi Lodge Walkthrough",
-            videoDuration = "03:42",
-            audioRecording = audioRecordings[1],
-            interestPreset = "Lodge / Resort Recommendation",
-            youtubeUrl = "https://www.youtube.com/results?search_query=Zambezi+river+safari+lodge+walkthrough",
-        ),
-        Destination(
-            id = "dest_highlands",
-            title = "Mountain Trails & Waterfall Retreat",
-            location = "Eastern Highlands & Matobo",
-            category = DestinationCategory.LEISURE,
-            bestSeason = "March – November",
-            idealDuration = "2 – 3 Days",
-            groupStyle = "Weekend & Day Trips",
-            shortDescription = "Crisp mountain air, shaded hiking trails, scenic picnics, and misty waterfalls away from the crowds.",
-            fullStory = "Step away from the savanna plains into Zimbabwe's emerald highland sanctuary. Ancient indigenous forests, cool granite ridges, and crystal cascades create an ideal pace for relaxed walking, photography, family picnics, and birdwatching among rare montane species.",
-            highlights = listOf(
-                "Guided mossy forest hikes",
-                "Waterfall viewpoint picnic",
-                "Cool mist & emerald swimming pool",
-                "Rare highland birding spots",
-            ),
-            sampleRhythm = listOf(
-                "08:00" to "Morning ridge drive through misty pine & tea hills",
-                "09:30" to "Guided walk down to the main waterfall ledge",
-                "12:30" to "Locally sourced picnic basket beside the river",
-                "15:00" to "Panoramic valley overlook before evening return",
-            ),
-            imageRes = R.drawable.img_leisure_waterfall_1798821395339,
-            videoTitle = "Eastern Highlands Cascade Trail",
-            videoDuration = "02:56",
-            audioRecording = audioRecordings[2],
-            interestPreset = "Leisure & Day Tour",
-            youtubeUrl = "https://www.youtube.com/results?search_query=Eastern+Highlands+Zimbabwe+waterfall+trail",
-        ),
-    )
+    val destinations: List<Destination> by lazy { ZimbabweDirectory.allEntries }
 
     val featuredVideoChapters = listOf(
         VideoChapter(
@@ -250,13 +167,13 @@ object SafariCatalog {
         VideoChapter(
             timestamp = "03:45",
             title = "Campfire Briefing Tips",
-            description = "How Samuel crafts each custom itinerary around light and season.",
+            description = "How Exeviour crafts each custom itinerary around light and season.",
             secondsMark = 225,
         ),
     )
 
     val guideProfile = GuideProfile(
-        name = "Samuel Moyo",
+        name = "Exeviour Zezayi",
         brandPrimary = "Savanna",
         brandSecondary = "Tours",
         role = "ZTA Licensed Professional Guide",
@@ -266,7 +183,7 @@ object SafariCatalog {
         whatsappPhone = DEFAULT_WHATSAPP_PHONE,
         bioParagraph1 = "Hello! I am a passionate, experienced tour guide with 9+ years leading travelers through Zimbabwe's national parks, secluded riverside resorts, and mountain sanctuaries. I created this guide to share authentic photography, videos, and raw wildlife recordings from the places I love.",
         bioParagraph2 = "Whether you are a solo traveler, family, or private group looking for custom itineraries, lodge recommendations, or a trusted local guide, I am here to make your trip safe, smooth, and deeply memorable.",
-        portraitRes = R.drawable.img_guide_portrait_1798821394801,
+        portraitRes = R.drawable.img_guide_exeviour,
         specialties = listOf(
             "Big Five & Walking Safaris",
             "Family & Custom Itineraries",

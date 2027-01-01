@@ -2,164 +2,19 @@ const WHATSAPP_PHONE = "263776576655";
 const SHORTLIST_KEY = "savanna_tours_saved_v1";
 const THEME_KEY = "savanna_tours_theme_v1";
 
-const RECORDINGS = [
-  {
-    id: "snd_waterhole_dawn",
-    title: "Morning Chorus by the Waterhole",
-    subtitle: "Recorded near Main Camp Pan at 05:50 AM",
-    durationSeconds: 105,
-    durationLabel: "01:45",
-    type: "DAWN_BIRDS",
-    location: "Hwange National Park",
-  },
-  {
-    id: "snd_river_dusk",
-    title: "Evening River & Hippo Calls",
-    subtitle: "Zambezi wooden jetty during golden hour",
-    durationSeconds: 80,
-    durationLabel: "01:20",
-    type: "RIVER_DUSK",
-    location: "Zambezi River",
-  },
-  {
-    id: "snd_waterfall_breeze",
-    title: "Waterfall & Forest Breeze",
-    subtitle: "Indigenous canopy trail above the emerald pool",
-    durationSeconds: 95,
-    durationLabel: "01:35",
-    type: "WATERFALL",
-    location: "Eastern Highlands",
-  },
-  {
-    id: "snd_lions_dusk",
-    title: "Lions Calling at Dusk",
-    subtitle: "Distant pride contact calls echoing over dry grass",
-    durationSeconds: 52,
-    durationLabel: "00:52",
-    type: "SAVANNA_NIGHT",
-    location: "Hwange Savanna",
-  },
-  {
-    id: "snd_guide_packing",
-    title: "Guide Tip: Packing for Safari",
-    subtitle: "Layers, neutral tones, optics, and dry-season gear",
-    durationSeconds: 135,
-    durationLabel: "02:15",
-    type: "GUIDE_TIPS",
-    location: "Field Briefing • Samuel Moyo",
-    transcriptTip:
-      "Pack breathable olive or khaki layers for crisp 06:00 game drives, a windproof fleece, wide-brim hat, polarizing sunglasses, and a soft duffel bag under 15 kg for light charter flights.",
-  },
-];
-
-const DESTINATIONS = [
-  {
-    id: "dest_hwange",
-    title: "Big Five & Savanna Safari",
-    location: "Hwange National Park",
-    category: "park",
-    badge: "Game Park",
-    bestSeason: "May – October",
-    idealDuration: "3 – 5 Days",
-    groupStyle: "Private or Small Group",
-    shortDescription:
-      "Early morning game drives, elephant herds gathering at the waterhole, and unforgettable amber sunset views.",
-    fullStory:
-      "Hwange is Zimbabwe's largest wildlife reserve and home to one of Africa's greatest concentrations of elephants. During the crisp dry months, wildlife converges around natural and pumped pans—offering rare, unhurried sightings of lion, painted dog, buffalo, giraffe, and sweeping birdlife right beneath towering acacia canopies.",
-    highlights: [
-      "Sunrise open-4×4 game drives",
-      "Elephant herds at waterholes",
-      "Painted dog tracking zones",
-      "Sunset sundowners in the bush",
-    ],
-    rhythm: [
-      ["05:45", "Coffee by the campfire & early departure"],
-      ["06:15", "Predator & waterhole drive across open plains"],
-      ["12:30", "Shaded brunch & mid-day rest overlooking the pan"],
-      ["15:45", "Afternoon game drive ending with golden-hour drinks"],
-    ],
-    image: "assets/hero-hwange.jpg",
-    videoTitle: "Hwange Waterhole Dawn Tour",
-    videoDuration: "04:18",
-    recording: RECORDINGS[0],
-    interestPreset: "Game Park Safari",
-    youtubeUrl: "https://www.youtube.com/results?search_query=Hwange+National+Park+safari+tour",
-  },
-  {
-    id: "dest_zambezi_lodge",
-    title: "Riverside Luxury Safari Lodge",
-    location: "Victoria Falls / Zambezi River",
-    category: "lodge",
-    badge: "Lodge & Resort",
-    bestSeason: "Year-Round",
-    idealDuration: "2 – 4 Nights",
-    groupStyle: "Couples & Families",
-    shortDescription:
-      "Peaceful timber chalets overlooking the river, lantern-lit open-air dining, and effortless sunset boat cruises.",
-    fullStory:
-      "Tucked along a tranquil bend upstream of Victoria Falls, this eco-conscious timber lodge pairs refined comfort with wild riverfront stillness. Fall asleep to soft currents and distant hippos, wake to fish eagles calling over the mist, and step straight onto guided walking trails or uncrowded sunset cruises.",
-    highlights: [
-      "Private riverfront timber decks",
-      "Lantern-lit open-air dining",
-      "Sunset Zambezi boat cruises",
-      "Easy access to Victoria Falls",
-    ],
-    rhythm: [
-      ["07:00", "Fresh breakfast served beside the flowing river"],
-      ["09:00", "Guided rainforest walk or village craft visit"],
-      ["16:00", "Private sundowner cruise with hippos & elephants"],
-      ["19:30", "Boma fire dinner under southern stars"],
-    ],
-    image: "assets/lodge-zambezi.jpg",
-    videoTitle: "Zambezi Lodge Walkthrough",
-    videoDuration: "03:42",
-    recording: RECORDINGS[1],
-    interestPreset: "Lodge / Resort Recommendation",
-    youtubeUrl: "https://www.youtube.com/results?search_query=Zambezi+river+safari+lodge+walkthrough",
-  },
-  {
-    id: "dest_highlands",
-    title: "Mountain Trails & Waterfall Retreat",
-    location: "Eastern Highlands & Matobo",
-    category: "leisure",
-    badge: "Leisure Site",
-    bestSeason: "March – November",
-    idealDuration: "2 – 3 Days",
-    groupStyle: "Weekend & Day Trips",
-    shortDescription:
-      "Crisp mountain air, shaded hiking trails, scenic picnics, and misty waterfalls away from the crowds.",
-    fullStory:
-      "Step away from the savanna plains into Zimbabwe's emerald highland sanctuary. Ancient indigenous forests, cool granite ridges, and crystal cascades create an ideal pace for relaxed walking, photography, family picnics, and birdwatching among rare montane species.",
-    highlights: [
-      "Guided mossy forest hikes",
-      "Waterfall viewpoint picnic",
-      "Cool mist & emerald swimming pool",
-      "Rare highland birding spots",
-    ],
-    rhythm: [
-      ["08:00", "Morning ridge drive through misty pine & tea hills"],
-      ["09:30", "Guided walk down to the main waterfall ledge"],
-      ["12:30", "Locally sourced picnic basket beside the river"],
-      ["15:00", "Panoramic valley overlook before evening return"],
-    ],
-    image: "assets/leisure-highlands.jpg",
-    videoTitle: "Eastern Highlands Cascade Trail",
-    videoDuration: "02:56",
-    recording: RECORDINGS[2],
-    interestPreset: "Leisure & Day Tour",
-    youtubeUrl: "https://www.youtube.com/results?search_query=Eastern+Highlands+Zimbabwe+waterfall+trail",
-  },
-];
+const RECORDINGS = window.ZIMBABWE_RECORDINGS || [];
+const DESTINATIONS = window.ZIMBABWE_DESTINATIONS || [];
 
 const VIDEO_CHAPTERS = [
   { timestamp: "00:00", title: "Golden Hour at Main Pan", desc: "Bull elephants arriving at dawn as mist clears off the water.", sec: 0 },
   { timestamp: "01:28", title: "Zambezi River Crossing", desc: "Lantern-lit deck views and sunset drift along the upper river.", sec: 88 },
   { timestamp: "02:54", title: "Eastern Highlands Cascades", desc: "Guided forest descent into the emerald waterfall amphitheater.", sec: 174 },
-  { timestamp: "03:45", title: "Campfire Briefing Tips", desc: "How Samuel crafts each custom itinerary around light and season.", sec: 225 },
+  { timestamp: "03:45", title: "Campfire Briefing Tips", desc: "How Exeviour crafts each custom itinerary around light and season.", sec: 225 },
 ];
 
 // State
 let activeCategory = "all";
+let searchQuery = "";
 let savedIds = loadSavedIds();
 let attachedPlaces = [];
 let activeDetailDest = null;
@@ -382,7 +237,27 @@ function updateSavedBadges() {
   const savedNavBtn = document.getElementById("savedNavBtn");
   document.getElementById("savedCountLabel").textContent = count > 0 ? String(count) : "Saved";
   savedNavBtn.classList.toggle("has-saved", count > 0);
-  document.getElementById("savedFilterTab").textContent = count > 0 ? `Saved (${count})` : "Saved";
+
+  const labelBase = {
+    all: "All Places",
+    park: "Game Parks",
+    lodge: "Lodges",
+    resort: "Resorts",
+    hotel: "Hotels",
+    museum: "Museums",
+    leisure: "Leisure Areas",
+    saved: "Saved",
+  };
+  document.querySelectorAll(".filter-btn").forEach((btn) => {
+    const cat = btn.dataset.category;
+    const catCount =
+      cat === "all"
+        ? DESTINATIONS.length
+        : cat === "saved"
+          ? count
+          : DESTINATIONS.filter((d) => d.category === cat).length;
+    btn.textContent = catCount > 0 ? `${labelBase[cat]} (${catCount})` : labelBase[cat];
+  });
 
   const banner = document.getElementById("shortlistBanner");
   const showBanner = activeCategory === "saved" && count > 0;
@@ -395,20 +270,51 @@ function updateSavedBadges() {
 function renderDestinations() {
   const grid = document.getElementById("destinationsGrid");
   grid.innerHTML = "";
+  const q = searchQuery.trim().toLowerCase();
 
   const items = DESTINATIONS.filter((dest) => {
-    if (activeCategory === "all") return true;
-    if (activeCategory === "saved") return savedIds.includes(dest.id);
-    return dest.category === activeCategory;
+    const matchesCat =
+      activeCategory === "all"
+        ? true
+        : activeCategory === "saved"
+          ? savedIds.includes(dest.id)
+          : dest.category === activeCategory;
+    const matchesQ =
+      !q ||
+      dest.title.toLowerCase().includes(q) ||
+      dest.location.toLowerCase().includes(q) ||
+      dest.shortDescription.toLowerCase().includes(q) ||
+      dest.badge.toLowerCase().includes(q);
+    return matchesCat && matchesQ;
   });
+
+  const countEl = document.getElementById("directoryCountLabel");
+  if (countEl) {
+    countEl.textContent = `Showing ${items.length} of ${DESTINATIONS.length} Zimbabwe destinations`;
+  }
 
   if (items.length === 0) {
     const empty = el("div", "empty-state");
-    empty.appendChild(el("h3", "", "No saved places yet"));
-    empty.appendChild(el("p", "", "Tap the heart icon on any park, lodge, or leisure site to build your trip shortlist."));
+    empty.appendChild(
+      el("h3", "", activeCategory === "saved" ? "No saved places yet" : "No matching destinations")
+    );
+    empty.appendChild(
+      el(
+        "p",
+        "",
+        activeCategory === "saved"
+          ? "Tap the heart icon on any park, lodge, resort, hotel, museum, or leisure area to build your trip shortlist."
+          : "Try clearing your search or choosing another category."
+      )
+    );
     const btn = el("button", "btn btn-primary", "Browse All Places");
     btn.type = "button";
-    btn.addEventListener("click", () => setCategory("all"));
+    btn.addEventListener("click", () => {
+      searchQuery = "";
+      const input = document.getElementById("directorySearchInput");
+      if (input) input.value = "";
+      setCategory("all");
+    });
     empty.appendChild(btn);
     grid.appendChild(empty);
     updateSavedBadges();
@@ -740,7 +646,7 @@ function buildInquiryPlainMessage() {
   const dates = document.getElementById("inquiryDates").value.trim() || "Flexible";
   const message = document.getElementById("inquiryMessage").value.trim() || "No extra notes.";
 
-  let out = `Hello Samuel! My name is ${name}.\nInterested in: ${interest}`;
+  let out = `Hello Exeviour! My name is ${name}.\nInterested in: ${interest}`;
   if (attachedPlaces.length > 0) {
     out += `\nPlaces of interest: ${attachedPlaces.join(", ")}`;
   }
@@ -799,6 +705,14 @@ document.addEventListener("DOMContentLoaded", () => {
       mobileBtn.setAttribute("aria-expanded", "false");
     });
   });
+
+  const searchInput = document.getElementById("directorySearchInput");
+  if (searchInput) {
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderDestinations();
+    });
+  }
 
   document.querySelectorAll(".filter-btn").forEach((btn) => {
     btn.addEventListener("click", () => setCategory(btn.dataset.category));

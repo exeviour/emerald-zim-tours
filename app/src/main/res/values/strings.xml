@@ -38,7 +38,7 @@
     <string name="soundscapes_header">Field Soundscapes</string>
     <string name="sound_note_synthesized">Live ambient field preview audio plays directly on device.</string>
 
-    <string name="section_guide_title">Meet Your Guide: Samuel Moyo</string>
+    <string name="section_guide_title">Meet Your Guide: Exeviour Zezayi</string>
     <string name="guide_role">ZTA Licensed Professional Guide</string>
     <string name="guide_bio_1">Hello! I am a passionate, experienced tour guide with 9+ years leading travelers through Zimbabwe\'s national parks, secluded riverside resorts, and mountain sanctuaries. I built this guide to share authentic moments, sights, and sounds from the places I love.</string>
     <string name="guide_bio_2">Whether you are a solo traveler, family, or private group looking for custom itineraries, lodge recommendations, or a trusted local guide, I am here to make your trip safe, smooth, and deeply memorable.</string>
@@ -53,7 +53,7 @@
     <string name="placeholder_dates">e.g., August, 2 adults</string>
     <string name="label_message">Message / Questions</string>
     <string name="placeholder_message">Tell me what you\'d like to see or ask about…</string>
-    <string name="error_name_required">Please enter your name so Samuel knows how to greet you.</string>
+    <string name="error_name_required">Please enter your name so Exeviour knows how to greet you.</string>
     <string name="whatsapp_fallback_message">Opening WhatsApp link… If unavailable, your inquiry was copied.</string>
     <string name="inquiry_copied">Inquiry copied to clipboard.</string>
     <string name="whatsapp_note">Pre-fills your message directly in WhatsApp to +263 776 576 655.</string>
@@ -66,6 +66,6 @@
     <string name="cd_pause_audio">Pause field recording</string>
     <string name="cd_stop_audio">Stop audio player</string>
     <string name="cd_hero_image">African elephants beside a golden hour waterhole in Hwange National Park</string>
-    <string name="cd_guide_portrait">Portrait of tour guide Samuel Moyo wearing khaki field shirt and binoculars</string>
+    <string name="cd_guide_portrait">Portrait of tour guide Exeviour Zezayi</string>
     <string name="cd_watch_video">Open featured video tour</string>
 </resources>

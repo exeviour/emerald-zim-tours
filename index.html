@@ -6,7 +6,7 @@
   <title>Savanna Tours | Safaris, Lodges &amp; Leisure Tours</title>
   <meta
     name="description"
-    content="Guided Zimbabwe safaris, riverside luxury lodges, mountain retreats, wildlife field recordings, and direct WhatsApp trip planning with licensed guide Samuel Moyo."
+    content="Guided Zimbabwe safaris, riverside luxury lodges, mountain retreats, wildlife field recordings, and direct WhatsApp trip planning with licensed guide Exeviour Zezayi."
   />
   <meta name="theme-color" content="#1B4332" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -124,8 +124,19 @@
     <section id="destinations" class="section">
       <div class="container">
         <div class="section-header">
-          <h2>Explore Featured Places</h2>
-          <p>Filter between wildlife parks, riverside lodges, and serene leisure retreats.</p>
+          <h2>Explore Zimbabwe</h2>
+          <p>Browse Zimbabwe's game parks, safari lodges, resorts, hotels, museums &amp; heritage sites, and leisure areas.</p>
+        </div>
+
+        <div class="search-wrap">
+          <input
+            type="search"
+            id="directorySearchInput"
+            class="directory-search"
+            placeholder="Search parks, lodges, resorts, hotels, museums, cities…"
+            aria-label="Search Zimbabwe destinations"
+          />
+          <p class="search-count" id="directoryCountLabel">Showing 57 Zimbabwe destinations</p>
         </div>
 
         <div class="filters" role="tablist" aria-label="Destination categories">
@@ -136,10 +147,19 @@
             Game Parks
           </button>
           <button type="button" class="filter-btn" data-category="lodge" role="tab" aria-selected="false">
-            Lodges &amp; Resorts
+            Lodges
+          </button>
+          <button type="button" class="filter-btn" data-category="resort" role="tab" aria-selected="false">
+            Resorts
+          </button>
+          <button type="button" class="filter-btn" data-category="hotel" role="tab" aria-selected="false">
+            Hotels
+          </button>
+          <button type="button" class="filter-btn" data-category="museum" role="tab" aria-selected="false">
+            Museums
           </button>
           <button type="button" class="filter-btn" data-category="leisure" role="tab" aria-selected="false">
-            Leisure Sites
+            Leisure Areas
           </button>
           <button type="button" class="filter-btn" data-category="saved" role="tab" aria-selected="false" id="savedFilterTab">
             Saved
@@ -215,13 +235,13 @@
         <div class="guide-card">
           <div class="guide-media">
             <img
-              src="assets/guide-samuel.jpg"
-              alt="Portrait of licensed safari guide Samuel Moyo wearing khaki field shirt and binoculars"
+              src="assets/guide-exeviour.jpg"
+              alt="Portrait of licensed safari guide Exeviour Zezayi"
             />
             <div class="guide-role-badge">✓ ZTA Licensed Professional Guide</div>
           </div>
           <div class="guide-body">
-            <h3>Meet Your Guide: Samuel Moyo</h3>
+            <h3>Meet Your Guide: Exeviour Zezayi</h3>
             <p>
               Hello! I am a passionate, experienced tour guide with 9+ years leading travelers
               through Zimbabwe's national parks, secluded riverside resorts, and mountain
@@ -252,7 +272,7 @@
             </div>
 
             <a href="#contact" class="btn btn-whatsapp guide-cta">
-              Plan a Tour with Samuel
+              Plan a Tour with Exeviour
             </a>
           </div>
         </div>
@@ -287,7 +307,7 @@
             <label for="inquiryName">Your Name</label>
             <input type="text" id="inquiryName" placeholder="e.g., Sarah M." required />
             <span class="field-error" id="nameError" hidden>
-              Please enter your name so Samuel knows how to greet you.
+              Please enter your name so Exeviour knows how to greet you.
             </span>
           </div>
 
@@ -296,6 +316,8 @@
             <select id="inquiryInterest">
               <option value="Game Park Safari">Game Park Safari</option>
               <option value="Lodge / Resort Recommendation">Lodge / Resort Recommendation</option>
+              <option value="Hotel Booking &amp; Transfers">Hotel Booking &amp; Transfers</option>
+              <option value="Museum &amp; Cultural Tour">Museum &amp; Cultural Tour</option>
               <option value="Leisure &amp; Day Tour">Leisure &amp; Day Tour</option>
               <option value="Full Custom Itinerary">Full Custom Itinerary</option>
             </select>
@@ -457,6 +479,7 @@
     </div>
   </div>
 
+  <script src="directory.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

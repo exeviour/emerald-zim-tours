@@ -1,8 +1,9 @@
-const CACHE_NAME = "savanna-tours-pwa-v1";
+const CACHE_NAME = "savanna-tours-pwa-v3";
 const PRECACHE_ASSETS = [
   "/",
   "/index.html",
   "/styles.css",
+  "/directory.js",
   "/app.js",
   "/manifest.json",
   "/assets/favicon.jpg",
@@ -12,7 +13,7 @@ const PRECACHE_ASSETS = [
   "/assets/hero-hwange.jpg",
   "/assets/lodge-zambezi.jpg",
   "/assets/leisure-highlands.jpg",
-  "/assets/guide-samuel.jpg"
+  "/assets/guide-exeviour.jpg"
 ];
 
 self.addEventListener("install", (event) => {

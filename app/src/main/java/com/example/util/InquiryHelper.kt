@@ -21,7 +21,7 @@ object InquiryHelper {
         val cleanDates = datesAndGroup.trim().ifEmpty { "Flexible" }
         val cleanMessage = message.trim().ifEmpty { "No extra notes." }
         return buildString {
-            append("Hello Samuel! My name is ")
+            append("Hello Exeviour! My name is ")
             append(cleanName)
             append(".\nInterested in: ")
             append(interest)
