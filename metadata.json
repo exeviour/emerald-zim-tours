@@ -1,0 +1,6 @@
+{
+  "name": "Savanna Tours",
+  "description": "Guided safaris, luxury lodges, wildlife field recordings, and direct WhatsApp trip planning.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
